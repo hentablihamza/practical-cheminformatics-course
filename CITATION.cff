@@ -10,8 +10,8 @@ repository-code: "https://github.com/hentablihamza/practical-cheminformatics-cou
 url: "https://github.com/hentablihamza/practical-cheminformatics-course"
 abstract: >
   A hands-on, 12-notebook course that takes a beginner from Python and RDKit basics to
-  building, validating, and deploying QSAR models and virtual screens, using small real
-  public datasets (Delaney ESOL, ChEMBL). Every notebook runs in Google Colab with one click.
+  building and validating QSAR models and running virtual screens, using small public
+  datasets (Delaney ESOL, ChEMBL). The notebooks run in Google Colab.
 keywords:
   - cheminformatics
   - RDKit
