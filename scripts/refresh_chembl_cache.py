@@ -1,8 +1,8 @@
 """Refresh the offline ChEMBL cache used by notebook 07.
 
-Notebook 07 queries the live ChEMBL REST API. When the API is unreachable
-(no internet, firewall, ChEMBL maintenance) it falls back to the CSV files
-written by this script, so the lesson always runs.
+Notebook 07 queries the live ChEMBL REST API and, if that fails (no internet,
+a firewall, ChEMBL maintenance), reads the CSV files this script writes
+instead. Re-run it when you want a newer snapshot.
 
 Usage:
     python scripts/refresh_chembl_cache.py
