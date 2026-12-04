@@ -1,5 +1,5 @@
-# Practical Cheminformatics Course — pinned-range dependencies
-# On Google Colab each notebook's first cell installs what it needs; this file is for local use.
+# Practical Cheminformatics Course: minimum versions for the dependencies.
+# On Google Colab the first cell of each notebook installs what it needs, so this file is for local runs.
 rdkit>=2023.9.1
 pandas>=2.0
 numpy>=1.24
