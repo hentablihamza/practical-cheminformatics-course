@@ -6,11 +6,15 @@ A hands-on course in 12 notebooks, from Python basics to building and validating
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%20%7C%203.11-blue.svg)](https://www.python.org)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hentablihamza/practical-cheminformatics-course/blob/main/notebooks/01_python_pandas_for_chemists.ipynb)
 
-Each notebook runs end to end on free [Google Colab](https://colab.research.google.com), so there is nothing to install. The datasets are small public ones (Delaney ESOL solubility, curated ChEMBL bioactivity), close to what you meet in real projects.
+This is part 2 of a pair. Part 1, the [Practical Biopython Course](https://github.com/hentablihamza/practical-biopython-course), follows EGFR from gene and sequence to the drug-bound crystal structure. This half picks up the same target from the chemistry side: 6,871 EGFR inhibitors curated from ChEMBL 37, carried through descriptors, fingerprints, 3D conformers, clustering, QSAR and a final screen. Either one can be taken first.
 
-![Random vs scaffold vs cluster splits](docs/split_comparison.png)
+![Top 20 compounds from the capstone screen](docs/top20_egfr_screen.png)
 
-*From Notebook 11: on this dataset a random train/test split overstates QSAR performance by +0.63 R². Honest validation comes up again and again in the course.*
+*The last cell of Notebook 12: the top 20 compounds from a screen of 2,763 held-out molecules whose scaffolds the model never saw. Nineteen of the twenty are measured actives, against a 53 % active rate in the library as a whole.*
+
+📄 **[One-page RDKit cheat sheet (PDF)](docs/rdkit_cheatsheet.pdf)**, covering every operation the course uses: parsing, descriptors, fingerprints, SMARTS, scaffolds, conformers and 3D, drawing, file I/O. The markdown source is in [`docs/rdkit_cheatsheet.md`](docs/rdkit_cheatsheet.md), and `scripts/build_cheatsheet.py` rebuilds the PDF.
+
+Each notebook runs end to end on free [Google Colab](https://colab.research.google.com), so there is nothing to install. The datasets are small public ones (curated ChEMBL bioactivity, Delaney ESOL solubility), close to what you meet in real projects.
 
 ## Who this is for
 
@@ -28,18 +32,22 @@ Click a badge to open a notebook in Colab, or browse the [`notebooks/`](notebook
 |---|----------|--------------------|-------|
 | 01 | Python & pandas for chemists | load, filter, group, and plot a molecular dataset | [![Open](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hentablihamza/practical-cheminformatics-course/blob/main/notebooks/01_python_pandas_for_chemists.ipynb) |
 | 02 | RDKit basics | turn SMILES into molecules, inspect atoms/bonds, draw, canonicalize | [![Open](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hentablihamza/practical-cheminformatics-course/blob/main/notebooks/02_rdkit_basics.ipynb) |
-| 03 | Descriptors & drug-likeness | compute MW/logP/TPSA, apply Lipinski, Veber, QED | [![Open](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hentablihamza/practical-cheminformatics-course/blob/main/notebooks/03_descriptors_druglikeness.ipynb) |
+| 03 | Descriptors & drug-likeness | compute MW/logP/TPSA, apply Lipinski and Veber, read QED, LE and LLE | [![Open](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hentablihamza/practical-cheminformatics-course/blob/main/notebooks/03_descriptors_druglikeness.ipynb) |
 | 04 | Fingerprints & similarity | Morgan/MACCS fingerprints, Tanimoto, similarity search | [![Open](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hentablihamza/practical-cheminformatics-course/blob/main/notebooks/04_fingerprints_similarity.ipynb) |
-| 05 | Substructure search & SMARTS | match substructures, write SMARTS, flag PAINS | [![Open](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hentablihamza/practical-cheminformatics-course/blob/main/notebooks/05_substructure_smarts.ipynb) |
-| 06 | Standardization & curation | clean structures, harmonize units, deduplicate, aggregate replicates | [![Open](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hentablihamza/practical-cheminformatics-course/blob/main/notebooks/06_standardization_curation.ipynb) |
-| 07 | Getting data from ChEMBL | query the ChEMBL REST API, paginate, handle failures | [![Open](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hentablihamza/practical-cheminformatics-course/blob/main/notebooks/07_chembl_data_access.ipynb) |
-| 08 | Chemical space visualization | PCA, t-SNE, UMAP; compare dataset coverage | [![Open](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hentablihamza/practical-cheminformatics-course/blob/main/notebooks/08_chemical_space_visualization.ipynb) |
-| 09 | Clustering & scaffolds | Murcko scaffolds, Butina clustering, diverse subsets | [![Open](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hentablihamza/practical-cheminformatics-course/blob/main/notebooks/09_clustering_scaffolds.ipynb) |
-| 10 | Your first QSAR model | train/evaluate a random forest, baselines, parity plots | [![Open](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hentablihamza/practical-cheminformatics-course/blob/main/notebooks/10_first_qsar_model.ipynb) |
+| 05 | Conformers, 3D & shape | ETKDG conformers, MMFF minimisation, O3A alignment, shape similarity | [![Open](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hentablihamza/practical-cheminformatics-course/blob/main/notebooks/05_conformers_3d_shape.ipynb) |
+| 06 | Substructure search & SMARTS | match substructures, write SMARTS, flag PAINS | [![Open](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hentablihamza/practical-cheminformatics-course/blob/main/notebooks/06_substructure_smarts.ipynb) |
+| 07 | Standardization & curation | clean structures, harmonize units, deduplicate, aggregate replicates | [![Open](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hentablihamza/practical-cheminformatics-course/blob/main/notebooks/07_standardization_curation.ipynb) |
+| 08 | Getting data from ChEMBL | query the ChEMBL REST API, paginate, handle failures | [![Open](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hentablihamza/practical-cheminformatics-course/blob/main/notebooks/08_chembl_data_access.ipynb) |
+| 09 | Chemical space, clustering & scaffolds | PCA, t-SNE, UMAP, Murcko scaffolds, Butina clusters, diverse subsets | [![Open](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hentablihamza/practical-cheminformatics-course/blob/main/notebooks/09_chemical_space_clustering.ipynb) |
+| 10 | Your first QSAR model | train and evaluate a random forest, baselines, parity plots | [![Open](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hentablihamza/practical-cheminformatics-course/blob/main/notebooks/10_first_qsar_model.ipynb) |
 | 11 | Honest validation | random vs scaffold vs cluster splits, data leakage | [![Open](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hentablihamza/practical-cheminformatics-course/blob/main/notebooks/11_honest_validation_splits.ipynb) |
-| 12 | Virtual screening & enrichment | rank libraries, enrichment factor, BEDROC, ROC | [![Open](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hentablihamza/practical-cheminformatics-course/blob/main/notebooks/12_virtual_screening_enrichment.ipynb) |
+| 12 | Capstone: end-to-end EGFR screen | curate, split on scaffolds, screen, measure enrichment, rank a shortlist | [![Open](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hentablihamza/practical-cheminformatics-course/blob/main/notebooks/12_capstone_egfr_screen.ipynb) |
 
 Every notebook lists its learning objectives, explains things in Markdown next to the code, and ends with exercises that have collapsible solutions. It is best to go in order, since later notebooks reuse ideas and data from earlier ones.
+
+![Random vs scaffold vs cluster splits](docs/split_comparison.png)
+
+*From Notebook 11: on a 2,500-compound subsample, a random split reports a mean test R² of 0.64, a scaffold split 0.55, and a Butina-cluster split 0.31. The split strategy moves the headline number more than most modelling choices do. Honest validation comes up again and again in the course.*
 
 ## How to use it
 
@@ -63,15 +71,15 @@ pip install -r requirements.txt
 jupyter notebook   # open the notebooks/ folder
 ```
 
-All notebooks work offline except Notebook 07, which queries the live ChEMBL API and falls back to a cached copy in [`data/chembl_cache/`](data/chembl_cache) when there is no internet.
+All notebooks work offline except Notebook 08, which queries the live ChEMBL API and falls back to a cached copy in [`data/chembl_cache/`](data/chembl_cache) when there is no internet.
 
 ## Datasets
 
 The datasets are small and public. They are committed under [`data/`](data), and their provenance is described in [`data/README.md`](data/README.md):
 
-- **Delaney ESOL** aqueous solubility (1,128 compounds), used in notebooks 01–05 and 10–11.
-- **Curated EGFR inhibitors** from ChEMBL 37 (6,871 compounds), used in notebooks 03–05 and 08–12.
-- A small **ChEMBL acetylcholinesterase** extract for the offline cache, used in notebooks 06–07.
+- **Curated EGFR inhibitors** from ChEMBL 37 (6,871 compounds), the running example in notebooks 02–12.
+- **Delaney ESOL** aqueous solubility (1,128 compounds), used in notebook 01 as a warm-up.
+- A small **ChEMBL acetylcholinesterase** extract for the offline cache, used in notebooks 07–08.
 
 ChEMBL data are used under CC BY-SA 3.0; see [`data/README.md`](data/README.md) for the citations.
 
@@ -79,8 +87,8 @@ ChEMBL data are used under CC BY-SA 3.0; see [`data/README.md`](data/README.md) 
 
 Three smaller repos grew out of material in this course:
 
-- [chem-curate](https://github.com/hentablihamza/chem-curate): reproducible bioactivity and structure curation (the ideas behind Notebook 06).
-- [chembl-easy](https://github.com/hentablihamza/chembl-easy): command-line download of cleaned, ML-ready ChEMBL data (the ideas behind Notebook 07).
+- [chem-curate](https://github.com/hentablihamza/chem-curate): reproducible bioactivity and structure curation (the ideas behind Notebook 07).
+- [chembl-easy](https://github.com/hentablihamza/chembl-easy): command-line download of cleaned, ML-ready ChEMBL data (the ideas behind Notebook 08).
 - [qsar-split-bench](https://github.com/hentablihamza/qsar-split-bench): benchmarks random, scaffold, cluster, and time splits (the ideas behind Notebook 11).
 
 ## Author
