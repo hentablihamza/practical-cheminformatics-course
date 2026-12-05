@@ -1,6 +1,6 @@
-"""Refresh the offline ChEMBL cache used by notebook 07.
+"""Refresh the offline ChEMBL cache used by notebook 08.
 
-Notebook 07 queries the live ChEMBL REST API and, if that fails (no internet,
+Notebook 08 queries the live ChEMBL REST API and, if that fails (no internet,
 a firewall, ChEMBL maintenance), reads the CSV files this script writes
 instead. Re-run it when you want a newer snapshot.
 
