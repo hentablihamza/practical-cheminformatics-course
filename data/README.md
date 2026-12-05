@@ -5,7 +5,7 @@ Each file keeps the identifiers of its source.
 
 ## `esol_delaney.csv`: aqueous solubility (1,128 compounds)
 
-Used in notebooks 01–05 and 10–11.
+Used in notebook 01, as the warm-up dataset for pandas.
 
 - `compound_id`: source compound name
 - `smiles`: structure
@@ -20,7 +20,7 @@ re-used here via the author's [qsar-split-bench](https://github.com/hentablihamz
 
 ## `egfr_chembl37_ic50.csv`: EGFR inhibitors (6,871 compounds)
 
-Used in notebooks 03–05 and 08–12. One row per compound.
+Used in notebooks 02–12, where it is the running example. One row per compound.
 
 - `compound_id`: ChEMBL molecule ID
 - `smiles`: curated structure
@@ -31,10 +31,10 @@ Used in notebooks 03–05 and 08–12. One row per compound.
 [chembl-easy](https://github.com/hentablihamza/chembl-easy) pipeline (target resolution, unit
 harmonization, mutant/flagged-assay removal, confidence ≥ 9, replicate aggregation).
 
-## `chembl_cache/`: offline cache for notebook 07
+## `chembl_cache/`: offline cache for notebook 08
 
 A small snapshot of a live ChEMBL REST API query (human acetylcholinesterase, CHEMBL220, binding
-IC50, 1,000 records), so notebook 07 runs without internet. Notebook 07 queries the live API first
+IC50, 1,000 records), so notebook 08 runs without internet. Notebook 08 queries the live API first
 and only falls back to these files when the API is unreachable. Refresh with
 `python scripts/refresh_chembl_cache.py`.
 
