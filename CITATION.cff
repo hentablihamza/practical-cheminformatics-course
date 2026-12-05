@@ -9,9 +9,10 @@ authors:
 repository-code: "https://github.com/hentablihamza/practical-cheminformatics-course"
 url: "https://github.com/hentablihamza/practical-cheminformatics-course"
 abstract: >
-  A hands-on, 12-notebook course that takes a beginner from Python and RDKit basics to
-  building and validating QSAR models and running virtual screens, using small public
-  datasets (Delaney ESOL, ChEMBL). The notebooks run in Google Colab.
+  A hands-on, 12-notebook course that takes a beginner from Python and RDKit basics through
+  descriptors, fingerprints, conformers and 3D shape, clustering, QSAR modelling and honest
+  validation, to an end-to-end virtual screen. One target runs through the whole course: 6,871
+  EGFR inhibitors curated from ChEMBL 37. The notebooks run in Google Colab.
 keywords:
   - cheminformatics
   - RDKit
@@ -21,4 +22,5 @@ keywords:
   - virtual screening
   - education
   - tutorial
+  - EGFR
 date-released: "2026-11-24"
